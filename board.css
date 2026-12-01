@@ -1,5 +1,20 @@
 /* board.css : 보드(index.html) 전용 모양입니다.
-   지금은 수수한 기본 모양입니다. #1의 카드와 격자 디자인으로 바꿔 쓰세요(.card, .badge, .poster-fallback 등). */
+   교수 참고 보드: 실습과제 #3의 카드(<article>)와 도구 막대에 맞춘 수수한 모양입니다.
+   색은 common.css의 변수만 씁니다. #1의 카드와 격자 디자인으로 바꿔 쓰세요. */
+
+/* 도구 막대(#3의 .toolbar): 좁은 화면(360px)에서 넘치지 않게 줄을 바꿈(flex-wrap) */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+}
+
+.toolbar p {
+  margin: 0;
+  color: var(--muted);
+}
 
 /* 카드 격자: 칸 너비 150px 이상, 화면이 넓어지면 열 수가 늘어남(360px에서 가로 스크롤 없음) */
 .board {
@@ -8,36 +23,35 @@
   gap: 12px;
 }
 
-/* 카드 한 장(카드 전체가 상세로 가는 링크) */
+/* 카드 한 장(#3처럼 <article>, 누르면 board.js가 detail.html?id=영화번호로 이동) */
 .card {
   position: relative;
-  display: block;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
-  color: inherit;
-  text-decoration: none;
+  cursor: pointer;
 }
 
-.card:hover,
-.card:focus-visible {
+.card:hover {
   border-color: var(--accent);
 }
 
-.card h2 {
-  margin: 8px 10px 2px;
-  font-size: 1rem;
-  line-height: 1.35;
+/* 포스터: 2 : 3 비율로 칸을 채움 */
+.poster {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
 }
 
-.card .year {
-  margin: 0 10px 10px;
-  color: var(--muted);
-  font-size: 0.875rem;
+/* 대체 표지: 포스터가 없는 카드(.no-poster)의 제목 첫 글자 */
+.card.no-poster .poster-fallback {
+  aspect-ratio: 2 / 3;
+  background: linear-gradient(135deg, var(--accent), var(--badge));
+  color: var(--surface);
+  font-size: 3rem;
 }
 
-/* 평점 배지(포스터 오른쪽 위) */
+/* 평점 배지(포스터 오른쪽 위), 평점 8 이상은 .hot으로 강조 */
 .badge {
   position: absolute;
   top: 8px;
@@ -45,7 +59,50 @@
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--badge);
-  color: #ffffff;
+  color: var(--surface);
   font-size: 0.85rem;
   font-weight: 700;
 }
+
+.card.hot .badge {
+  background: var(--accent);
+}
+
+/* 제목, 개봉 연도, ♥ 버튼 */
+.info {
+  padding: 8px 10px 6px;
+}
+
+.info h3 {
+  margin: 0 0 2px;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.info .year {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* ♥ 찜 버튼: 찜하면 .liked(빨강은 common.css의 --error를 빌려 씀) */
+.like {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 1.4rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.like.liked {
+  color: var(--error);
+}
+
+/* 과제 3의 남색 카드와 하늘색 평점 배지 */
+.card { background: #1f2b44; color: #f5f5f7; border-radius: 12px; }
+.card .year { color: #c2d1e5; }
+.card .badge { background: #9dceff; color: #141e30; }
+.card .poster-fallback { background: #263a58; color: #d5e5fd; }
+.card:hover { box-shadow: 0 5px 18px #141e3030; }
+.toolbar input { max-width: 100%; }
