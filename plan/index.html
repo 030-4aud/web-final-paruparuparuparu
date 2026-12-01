@@ -1,32 +1,138 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>시우의 영화 보드 | 기말 프로젝트 기획서</title>
-<style>
-* {box-sizing:border-box}
-body {margin:0;background:#f3f5f8;color:#19273b;font:16px/1.7 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-main {max-width:760px;margin:auto;background:white;padding:clamp(20px,5vw,52px)}
-header {border-bottom:3px solid #315d8c;padding-bottom:18px}
-h1 {font-size:clamp(26px,5vw,38px);margin:0} h2 {margin:26px 0 5px;font-size:21px;color:#204971}
-p,ul {margin:5px 0} li {margin:6px 0} a {color:#204971}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>기획서 · 시우의 영화 보드</title>
+  <style>
+    /* 기획서 양식 스타일 : 12주차 4차시 27장 예시와 같은 모양. 바꿔도 됩니다 */
+    :root { --deep: #1f3a68; --line: #d4dbe6; --head: #e8eef7; --bg: #f4f6fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px 28px 40px; background: var(--bg); color: #222; font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 17px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; border-bottom: 3px solid var(--deep); padding-bottom: 8px; margin-bottom: 16px; }
+    header h1 { font-size: 28px; margin: 0; color: var(--deep); }
+    header p { margin: 0; color: #555; overflow-wrap: anywhere; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+    section { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px 14px; min-width: 0; }
+    section.wide { grid-column: 1 / -1; }
+    h2 { font-size: 20px; margin: 0 0 8px; color: var(--deep); }
+    ul { margin: 0; padding-left: 22px; }
+    p { margin: 4px 0; }
+    .tbl { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 16px; }
+    th, td { border: 1px solid #c9d2e0; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: var(--head); white-space: nowrap; }
+    code { font-family: Consolas, "D2Coding", monospace; font-size: 15px; overflow-wrap: anywhere; }
+    figure { margin: 0; }
+    figure + figure { margin-top: 12px; }
+    figcaption { font-size: 15px; color: #555; margin-top: 4px; }
+    /* 주소창 모양 틀 : 주소 줄 + 캡처 그림 */
+    .shot { border: 1px solid #b8c2d2; border-radius: 6px; overflow: hidden; background: #fff; }
+    .shot .bar { background: #e9ecf1; padding: 4px 10px; font-family: Consolas, monospace; font-size: 14px; color: #333; overflow-wrap: anywhere; }
+    /* 그림 : 파일이 아직 없으면 빗금 상자로 보임 */
+    figure img { display: block; width: 100%; height: auto; min-height: 140px; max-height: 520px; object-fit: contain; background: repeating-linear-gradient(135deg, #fff 0 10px, #eef1f6 10px 20px); }
+    .sk { display: flex; gap: 12px; }
+    .sk figure { flex: 1; min-width: 0; margin-top: 0; }
+    /* TODO 상자 : 내 내용을 쓰면 지움 */
+    .todo { background: #fff4cc; border: 1px dashed #b38f00; border-radius: 4px; padding: 0 6px; color: #5c4700; }
+    #todo-left { display: none; background: #fff4cc; border: 2px solid #b38f00; border-radius: 8px; padding: 6px 14px; margin-bottom: 14px; color: #5c4700; font-weight: 700; }
+    @media (max-width: 760px) {
+      body { padding: 14px 14px 30px; }
+      .grid { grid-template-columns: 1fr; }
+      .sk { flex-direction: column; }
+    }
+  </style>
 </head>
-<body><main>
-<header><p>웹개발기초 · 기말 프로젝트 기획서</p><h1>시우의 영화 보드</h1><p>오시우 · 목원대학교 컴퓨터융합학부 · GitHub paruparuparuparu</p></header>
-<section><h2>1. 사이트 이름과 기획 의도</h2>
-<p>‘시우의 영화 보드’는 대전에서 영화를 보려는 사람이 작품을 고르고 관람 전후에 들를 곳까지 찾아볼 수 있는 사이트다. 현재 상영 중인 작품의 평점과 상영 시간을 비교하고, 어제 실제로 관객이 많이 본 영화도 함께 확인할 수 있게 한다.</p></section>
-<section><h2>2. 주요 화면과 이용 흐름</h2>
-<ul><li><strong>영화 보드</strong>에서 현재 상영작을 둘러본다. 보고 싶은 작품이 있으면 제목을 입력하고 Enter를 눌러 검색한다. 평점순·최신 개봉순·제목순으로 정렬하고 마음에 드는 영화의 하트를 누른다.</li>
-<li><strong>상세 화면</strong>에서는 선택한 영화의 줄거리, 장르와 상영 시간을 확인한다. 찜한 영화 번호는 브라우저에 저장하고 보드에서 한 번에 지울 수 있게 한다.</li>
-<li><strong>어제 박스오피스</strong>에서는 순위, 관객 수와 순위 변동을 확인한다. 같은 제목의 예전 영화가 나올 수 있으므로 포스터를 선택할 때 개봉 연도도 비교한다.</li></ul></section>
-<section><h2>3. 영화 데이터와 화면 설계</h2>
-<p>상영작 목록과 검색 결과는 TMDB에서 불러와 포스터 카드로 보여준다. 카드를 누르면 영화 번호로 상세 정보를 다시 요청한다. 박스오피스는 영화진흥위원회 KOBIS에서 어제의 순위와 관객 수를 받아 목록부터 보여준 뒤, TMDB에서 찾은 포스터를 한 장씩 채운다. 연도가 맞는 포스터가 없으면 영화 제목의 첫 글자를 표지로 남긴다.</p>
-<p>휴대전화에서도 제목과 검색창이 잘리지 않도록 카드와 검색 도구가 화면 너비에 맞춰 줄을 바꾸게 한다. 불러오는 중, 결과가 없는 경우, 요청이 실패한 경우에는 각각 다른 문구를 표시한다.</p></section>
-<section><h2>4. 플러스원 API 활용 계획</h2>
-<p><strong>대전 영화 나들이</strong>에서는 한국관광공사의 국문 관광정보 서비스(TourAPI)를 사용한다. 지역기반 관광정보 조회에서 대전(지역 코드 3)과 관광지(콘텐츠 유형 12)를 지정해 최대 10곳을 요청한다. 응답에서 관광지 이름(title)과 주소(addr1)를 꺼내 한 카드에 표시한다.</p>
-<p>플러스원 폴더에 별도의 교육용 키 설정을 두어 동료 사이트에서도 같은 페이지를 사용할 수 있게 한다. 결과가 없으면 안내를 표시하고, 키가 비어 있거나 요청이 실패하면 이유를 알려준다.</p>
-<p><a href="https://www.data.go.kr/data/15101578/openapi.do">한국관광공사 국문 관광정보 서비스</a></p></section>
-<footer><p><a href="../">영화 보드 열기</a> · <a href="https://github.com/paruparuparuparu/web-final">프로젝트 저장소</a></p></footer>
-</main></body></html>
+<body>
+  <header>
+    <h1>기말 프로젝트 기획서</h1>
+    <p><span>시우의 영화 보드</span> / https://<span>paruparuparuparu</span>.github.io/web-final/plan/</p>
+  </header>
+
+  <div class="grid">
+    <section id="s1">
+      <h2>1. 이름, GitHub 아이디, 사이트 이름</h2>
+      <ul>
+        <li>이름 : <span>오시우</span></li>
+        <li>GitHub 아이디 : <span>paruparuparuparu</span></li>
+        <li>사이트 이름 : <span>시우의 영화 보드</span></li>
+      </ul>
+    </section>
+
+    <section id="s2">
+      <h2>2. 누구를 위한 사이트와 영화 사이트 계획</h2>
+      <p><b>한 줄</b> : <span>대전에서 친구와 영화를 보고 근처에 들를 곳도 정하고 싶은 대학생을 위한 사이트다.</span></p>
+      <ul>
+        <li>보드 : <span>상영 중인 영화의 포스터와 평점을 표시한다. 제목으로 검색하고 평점·개봉일·제목순으로 정렬하며 마음에 드는 영화는 찜한다.</span></li>
+        <li>박스오피스 : <span>어제의 흥행 순위 10편과 일일·누적 관객 수를 표시한다. 영화명으로 검색한 뒤 개봉 연도가 맞는 포스터를 붙인다.</span></li>
+        <li>상세 : <span>카드를 누르면 줄거리와 개봉일을 확인할 수 있다. 장르와 상영 시간도 보여 주어 함께 볼 영화를 고르기 쉽게 한다.</span></li>
+      </ul>
+    </section>
+
+    <section id="s3" class="wide">
+      <h2>3. 플러스원 페이지 : <span>대전 영화 나들이</span></h2>
+      <p><span>대전 관광지 이름과 주소를 최대 10곳까지 살펴보고 영화 전후에 들를 곳을 고른다.</span></p>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr><th scope="col">API</th><th scope="col">제공기관</th><th scope="col">대표 요청 주소</th><th scope="col">키 이름</th><th scope="col">키 발급 상태</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td><span>국문 관광정보 서비스(TourAPI) · 지역기반 관광정보 조회</span></td>
+            <td><span>한국관광공사</span></td>
+            <td><code><span>https://apis.data.go.kr/B551011/KorService2/areaBasedList2?serviceKey=KEY&amp;MobileOS=WEB&amp;MobileApp=MovieBoard&amp;_type=json&amp;numOfRows=10&amp;pageNo=1&amp;areaCode=3&amp;contentTypeId=12</span></code></td>
+            <td><code><span>DATA_GO_KR_KEY</span></code></td>
+            <td><span>받음</span></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s4">
+      <h2>4. 주소창 호출 결과</h2>
+      <figure>
+        <div class="shot">
+          <div class="bar"><span>https://apis.data.go.kr/B551011/KorService2/areaBasedList2?serviceKey=KEY&amp;MobileOS=WEB&amp;MobileApp=MovieBoard&amp;_type=json&amp;numOfRows=10&amp;pageNo=1&amp;areaCode=3&amp;contentTypeId=12</span></div>
+          <img src="call.png" alt="대전 관광지 조회 결과">
+        </div>
+        <figcaption>call.png : <span>정상 응답(0000, OK)에서 관광지 1건을 확인했다. 이름(title)은 상소동 산림욕장이고, 주소(addr1)는 대전광역시 동구 상소동 산 1-1이다.</span></figcaption>
+      </figure>
+      </section>
+
+    <section id="s5">
+      <h2>5. 화면 스케치</h2>
+      <div class="sk">
+        <figure>
+          <img src="sketch-board.jpg" alt="보드 화면 스케치">
+          <figcaption>보드 : <span>검색과 정렬 도구 아래에 포스터·평점·제목·찜 버튼이 있는 영화 카드를 배치한다.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="sketch-plusone.jpg" alt="플러스원 페이지 스케치">
+          <figcaption>플러스원 페이지 : <span>관광지마다 이름을 크게 쓰고 바로 아래에 주소를 배치한다.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="s6">
+      <h2>6. 퍼뜨릴 계획과 받고 싶은 페이지</h2>
+      <ul>
+        <li>누구에게 : <span>영화를 고른 뒤 대전에서 함께 갈 장소까지 추천하고 싶은 동료에게 내 페이지 폴더를 PR로 보낸다.</span></li>
+        <li>왜 쓸모 : <span>동료 사이트 안에서 관광지 이름과 주소를 바로 볼 수 있어 영화가 끝난 뒤 어디로 갈지 정하기 쉽다.</span></li>
+        <li>받고 싶은 페이지 : <span>영화 제목으로 원작 소설을 찾아 주는 페이지를 받아 영화 보드와 연결하고 싶다.</span></li>
+      </ul>
+    </section>
+
+    <section id="s7">
+      <h2>7. 13~15주차 일정과 위험, 대안</h2>
+      <ul>
+        <li>일정 : <span>13주차에는 영화 보드와 박스오피스를 배포하고 플러스원 API를 연결한다. 14주차에는 실데이터를 시연하고 동료와 PR을 주고받는다. 15주차에는 받은 의견을 반영하고 발표 글과 시연을 준비한다.</span></li>
+        <li><span>관광 API 요청이 실패하면 응답 코드와 메시지를 확인한다. 인증 오류면 키와 서비스 승인 상태를 점검하고, 일시 장애면 오류 이유를 화면에 표시한 뒤 복구 후 다시 조회한다.</span></li>
+        <li><span>같은 제목의 다른 영화 포스터가 섞일 수 있다. KOBIS 개봉 연도와 TMDB 검색 결과의 개봉 연도를 비교하고, 맞는 포스터가 없으면 제목 첫 글자를 표지로 둔다.</span></li>
+      </ul>
+    </section>
+  </div>
+
+  </body>
+</html>
